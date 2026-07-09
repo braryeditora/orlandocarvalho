@@ -1,4 +1,5 @@
-const WA = 'https://wa.me/5521983461734?text=Ol%C3%A1%2C%20tenho%20interesse%20no%20servi%C3%A7o%20de%20ghostwriting.'
+const WA =
+    'https://wa.me/5521983461734?text=Ol%C3%A1%20Orlando%2C%20quero%20falar%20sobre%20o%20meu%20livro.'
 
 export default function Hero() {
     return (
@@ -17,7 +18,7 @@ export default function Hero() {
                     <div style={{ display: 'flex', alignItems: 'center', gap: '1rem', marginBottom: '2rem' }}>
                         <span className="gold-bar" />
                         <span className="eyebrow" style={{ color: 'var(--color-gold)' }}>
-                            Serviço de Ghostwriting Premium
+                            Fundador · Brary Editora
                         </span>
                     </div>
 
@@ -25,14 +26,17 @@ export default function Hero() {
                     <h1
                         className="display"
                         style={{
-                            fontSize: 'clamp(3rem, 7vw, 5.5rem)',
+                            fontSize: 'clamp(2.75rem, 6.5vw, 5rem)',
                             color: 'var(--color-ink)',
                             marginBottom: '1.5rem',
+                            lineHeight: 1.08,
                         }}
                     >
-                        Você tem o conhecimento.
+                        Você tem conhecimento.
                         <br />
-                        <span style={{ color: 'var(--color-navy)' }}>Eu escrevo o livro.</span>
+                        <span style={{ color: 'var(--color-navy)' }}>
+                            Eu conduzo até ele virar livro, posicionamento e autoridade.
+                        </span>
                     </h1>
 
                     {/* Subheadline */}
@@ -41,22 +45,22 @@ export default function Hero() {
                             fontSize: '1.125rem',
                             color: 'var(--color-ink-muted)',
                             lineHeight: 1.7,
-                            maxWidth: '36rem',
+                            maxWidth: '38rem',
                             marginBottom: '2.5rem',
                         }}
                     >
-                        Ghostwriting para empresários, mentores e especialistas que querem
-                        transformar experiência em autoridade — sem perder tempo tentando
-                        escrever sozinhos.
+                        Não é sobre entrar para uma lista por um mês. É organizar o que você sabe
+                        em um patrimônio intelectual que continua valendo daqui a vinte anos — da
+                        clareza sobre o que vale a pena dizer até o livro publicado.
                     </p>
 
                     {/* CTAs */}
                     <div style={{ display: 'flex', flexWrap: 'wrap', gap: '1rem', marginBottom: '3.5rem' }}>
                         <a href={WA} target="_blank" rel="noopener noreferrer" className="btn-dark">
-                            <WaIcon /> Quero escrever meu livro
+                            <WaIcon /> Falar sobre meu livro
                         </a>
-                        <a href="#como-funciona" className="btn-ghost">
-                            Ver como funciona
+                        <a href="#jornada" className="btn-ghost">
+                            Ver a jornada
                         </a>
                     </div>
 
@@ -71,12 +75,12 @@ export default function Hero() {
                         }}
                     >
                         {[
-                            { icon: '🔒', label: 'Total sigilo', sub: 'Seu nome sempre será o autor' },
-                            { icon: '📖', label: 'Livro com qualidade', sub: 'Padrão editorial profissional' },
-                            { icon: '✓', label: 'Processo estruturado', sub: 'Do zero ao manuscrito final' },
+                            { icon: <ShieldIcon />, label: 'Total sigilo', sub: 'Seu nome sempre será o autor' },
+                            { icon: <BookIcon />, label: 'Ativo intelectual real', sub: 'Não apenas um manuscrito' },
+                            { icon: <CompassIcon />, label: 'Condução completa', sub: 'Da clareza à publicação' },
                         ].map((item) => (
                             <div key={item.label} style={{ display: 'flex', alignItems: 'flex-start', gap: '0.75rem' }}>
-                                <span style={{ fontSize: '1.25rem', marginTop: '0.1rem' }}>{item.icon}</span>
+                                <span style={{ marginTop: '0.15rem', color: 'var(--color-navy)', flexShrink: 0 }}>{item.icon}</span>
                                 <div>
                                     <p style={{ fontSize: '0.875rem', fontWeight: 600, color: 'var(--color-ink)', margin: 0 }}>
                                         {item.label}
@@ -91,6 +95,33 @@ export default function Hero() {
                 </div>
             </div>
         </section>
+    )
+}
+
+function ShieldIcon() {
+    return (
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.3">
+            <path d="M12 2.5 4.5 5.5v5.5c0 5.2 3.3 9 7.5 10.5 4.2-1.5 7.5-5.3 7.5-10.5V5.5L12 2.5Z" />
+            <path d="M12 2.5v18" strokeOpacity="0.4" />
+        </svg>
+    )
+}
+
+function BookIcon() {
+    return (
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.3">
+            <path d="M4 5.5h6.2a1.8 1.8 0 0 1 1.8 1.8V19a1.6 1.6 0 0 0-1.6-1.6H4V5.5Z" />
+            <path d="M20 5.5h-6.2a1.8 1.8 0 0 0-1.8 1.8V19a1.6 1.6 0 0 1 1.6-1.6H20V5.5Z" />
+        </svg>
+    )
+}
+
+function CompassIcon() {
+    return (
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.3">
+            <circle cx="12" cy="12" r="9" />
+            <path d="m14.2 9.8-1.4 4.4-4.4 1.4 1.4-4.4 4.4-1.4Z" strokeLinejoin="round" />
+        </svg>
     )
 }
 

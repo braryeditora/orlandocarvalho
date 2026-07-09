@@ -1,18 +1,18 @@
 const items = [
     {
         n: '01',
-        title: 'Você tem conteúdo de sobra',
-        body: 'Anos de experiência, metodologias testadas, histórias que transformam vidas. O material está na sua cabeça — só falta alguém para tirar.',
+        title: 'Conhecimento acumulado, em lugar nenhum',
+        body: 'Anos de experiência, aulas, palestras, PDFs, cadernos, lives gravadas. O material existe — só nunca virou algo que alguém possa ler.',
     },
     {
         n: '02',
-        title: 'Mas a agenda nunca para',
-        body: 'Reuniões, clientes, decisões. Toda vez que você tenta sentar para escrever, aparece algo mais urgente. E o livro fica para amanhã — de novo.',
+        title: 'Ideias demais, tempo de menos',
+        body: 'Reuniões, decisões, excesso de informação. Toda vez que você tenta organizar, aparece algo mais urgente — e o livro fica para amanhã.',
     },
     {
         n: '03',
-        title: 'Já tentou começar',
-        body: 'Existe um documento em algum lugar. Algumas ideias anotadas. Mas sem estrutura, sem processo, sem alguém do lado — o projeto para.',
+        title: 'Sem arquitetura, o esforço se perde',
+        body: 'Existem anotações, gravações, rascunhos. Mas sem estrutura, processo e alguém conduzindo, nada disso vira um ativo de verdade.',
     },
 ]
 
@@ -34,13 +34,13 @@ export default function Problem() {
                     className="display"
                     style={{
                         fontSize: 'clamp(2rem, 4vw, 3rem)',
-                        maxWidth: '32rem',
+                        maxWidth: '34rem',
                         marginBottom: '4rem',
                         color: 'var(--color-white)',
                     }}
                 >
-                    Você acumulou anos de experiência. Mas ninguém conhece{' '}
-                    <span style={{ color: 'var(--color-gold)' }}>sua história.</span>
+                    Décadas de experiência.{' '}
+                    <span style={{ color: 'var(--color-gold)' }}>Guardadas em lugar nenhum.</span>
                 </h2>
 
                 <div
@@ -90,9 +90,8 @@ export default function Problem() {
                         backgroundColor: 'rgba(255,255,255,0.04)',
                     }}
                 >
-                    <p style={{ fontSize: '1rem', color: 'rgba(255,255,255,0.8)', lineHeight: 1.7, margin: 0 }}>
-                        Sua mensagem está presa na sua cabeça. Enquanto isso, outros viram referência
-                        escrevendo o que você já viveu.
+                    <p style={{ fontSize: '1.0625rem', color: 'rgba(255,255,255,0.85)', lineHeight: 1.7, margin: 0, fontStyle: 'italic', fontFamily: 'var(--font-display)' }}>
+                        O problema é não possuir uma arquitetura para transformar tudo isso em um ativo.
                     </p>
                 </div>
             </div>

@@ -4,10 +4,8 @@ import { useState } from 'react'
 
 const faqs = [
     { q: '"Não tenho tempo para ficar escrevendo"', a: 'Você não precisa. Meu trabalho é justamente poupar o seu tempo. Você participa das entrevistas — que são conversas — e das rodadas de revisão. O resto fica comigo. A maioria dos clientes dedica menos de 4 horas ao processo inteiro.' },
-    { q: '"Não sei escrever"', a: 'Não precisa saber. Saber escrever é minha função. Você precisa saber o que sabe — e nisso você já é especialista há anos.' },
-    { q: '"Nunca consegui começar um livro"', a: 'Porque começar sozinho é difícil. A maioria das pessoas não trava por falta de conteúdo — trava por falta de estrutura e processo. É exatamente isso que eu trago.' },
     { q: '"Meu conhecimento não é suficiente para um livro"', a: 'Se você tem experiência real, histórias concretas e aprendizados que outras pessoas precisam ouvir — você tem um livro. Deixa eu ser o juiz disso numa conversa.' },
-    { q: '"Não sei se o livro vai valer o investimento"', a: 'Um livro não é custo. É ativo. Ele abre portas, posiciona autoridade, gera convites e fecha contratos. O retorno não vem da venda de exemplares — vem do que o livro representa para a sua carreira.' },
+    { q: '"Não sei se vale o investimento"', a: 'Um livro não é custo. É ativo. Ele abre portas, posiciona autoridade, gera convites e fecha contratos. O retorno não vem da venda de exemplares — vem do que o livro representa para a sua carreira.' },
 ]
 
 export default function Objections() {

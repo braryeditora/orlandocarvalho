@@ -3,7 +3,7 @@ import Image from 'next/image'
 export default function Authority() {
     return (
         <section
-            id="sobre"
+            id="quem-conduz"
             style={{
                 backgroundColor: 'var(--color-cream-dark)',
                 borderTop: '1px solid var(--color-cream-border)',
@@ -50,34 +50,49 @@ export default function Authority() {
                     >
                         <span className="gold-bar" />
                         <span className="eyebrow" style={{ color: 'var(--color-gold)' }}>
-                            Quem escreve por você
+                            Quem conduz
                         </span>
                     </div>
 
                     <h2
                         className="display"
                         style={{
-                            fontSize: 'clamp(2rem, 4.5vw, 3.5rem)',
-                            lineHeight: 1.1,
+                            fontSize: 'clamp(2rem, 4.5vw, 3.25rem)',
+                            lineHeight: 1.15,
                             color: 'var(--color-ink)',
-                            marginBottom: '1.5rem',
+                            marginBottom: '1.75rem',
                         }}
                     >
-                        Mais de uma década transformando conhecimento em palavra.
+                        Eu não escrevo apenas textos. Eu organizo conhecimento para que ele vire
+                        autoridade.
                     </h2>
+
+                    <blockquote
+                        style={{
+                            borderLeft: '3px solid var(--color-gold)',
+                            paddingLeft: '1.25rem',
+                            fontStyle: 'italic',
+                            color: 'var(--color-navy)',
+                            fontSize: '1.2rem',
+                            lineHeight: 1.7,
+                            margin: '0 0 2rem',
+                            fontFamily: 'var(--font-display)',
+                        }}
+                    >
+                        "Organizo conhecimento para que ele continue gerando valor por décadas."
+                    </blockquote>
 
                     <div
                         style={{
                             display: 'grid',
                             gap: '1rem',
-                            marginBottom: '2rem',
                         }}
                     >
                         {[
                             'Fundador da Brary Editora',
                             'Indicado pelo SEBRAE como conteudista referência em 2013',
                             'Primeiro projeto concluído ainda morando na Romênia',
-                            'Especialista em estrutura editorial e voz do autor',
+                            'Já conduziu mais de 140 especialistas, mentores e empresários',
                         ].map((item) => (
                             <div
                                 key={item}
@@ -94,20 +109,6 @@ export default function Authority() {
                             </div>
                         ))}
                     </div>
-
-                    <blockquote
-                        style={{
-                            borderLeft: '3px solid var(--color-gold)',
-                            paddingLeft: '1rem',
-                            fontStyle: 'italic',
-                            color: 'var(--color-ink)',
-                            fontSize: '1.1rem',
-                            lineHeight: 1.8,
-                            margin: 0,
-                        }}
-                    >
-                        “Não vendo escrita. Vendo o seu conhecimento organizado como um ativo que dura para sempre.”
-                    </blockquote>
                 </div>
             </div>
         </section>

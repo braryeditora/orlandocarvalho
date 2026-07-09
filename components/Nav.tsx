@@ -3,7 +3,7 @@
 import { useEffect, useState } from 'react'
 
 const WA =
-    'https://wa.me/5521983461734?text=Ol%C3%A1%2C%20tenho%20interesse%20no%20servi%C3%A7o%20de%20ghostwriting.'
+    'https://wa.me/5521983461734?text=Ol%C3%A1%20Orlando%2C%20quero%20entender%20qual%20etapa%20da%20jornada%20faz%20sentido%20para%20mim.'
 
 export default function Nav() {
     const [scrolled, setScrolled] = useState(false)
@@ -41,19 +41,19 @@ export default function Nav() {
                     margin: '0 auto',
                 }}
             >
-                <div>
-                    <span
-                        style={{
-                            fontFamily: 'var(--font-display)',
-                            fontSize: '1.25rem',
-                            fontWeight: 700,
-                            color: 'var(--color-ink)',
-                            letterSpacing: '-0.02em',
-                        }}
-                    >
-                        Ghostwriter
-                    </span>
-                </div>
+                <a
+                    href="#"
+                    style={{
+                        fontFamily: 'var(--font-display)',
+                        fontSize: '1.25rem',
+                        fontWeight: 700,
+                        color: 'var(--color-ink)',
+                        letterSpacing: '-0.02em',
+                        textDecoration: 'none',
+                    }}
+                >
+                    Orlando Carvalho
+                </a>
 
                 <nav
                     className="md-nav"
@@ -64,9 +64,10 @@ export default function Nav() {
                     }}
                 >
                     {[
-                        { label: 'Como funciona', href: '#como-funciona' },
-                        { label: 'Planos', href: '#planos' },
-                        { label: 'Sobre', href: '#sobre' },
+                        { label: 'Jornada', href: '#jornada' },
+                        { label: 'Quem conduz', href: '#quem-conduz' },
+                        { label: 'Depoimentos', href: '#depoimentos' },
+                        { label: 'Começar', href: '#cta-final' },
                     ].map((item) => (
                         <a
                             key={item.label}
@@ -102,7 +103,7 @@ export default function Nav() {
                         letterSpacing: '0.05em',
                     }}
                 >
-                    <WaIcon /> Falar no WhatsApp
+                    <WaIcon /> WhatsApp
                 </a>
             </div>
 
