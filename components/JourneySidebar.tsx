@@ -36,7 +36,7 @@ export default function JourneySidebar() {
             {open && (
                 <div
                     style={{
-                        width: '320px',
+                        width: 'min(320px, calc(100vw - 3rem))',
                         backgroundColor: 'var(--color-cream)',
                         border: '1px solid var(--color-cream-border)',
                         boxShadow: '0 20px 50px -15px rgba(13,31,45,0.35)',
@@ -46,14 +46,39 @@ export default function JourneySidebar() {
                 >
                     <div
                         style={{
-                            fontFamily: 'var(--font-display)',
-                            fontSize: '1.15rem',
-                            fontWeight: 700,
-                            color: 'var(--color-ink)',
+                            display: 'flex',
+                            alignItems: 'center',
+                            justifyContent: 'space-between',
                             marginBottom: '1.1rem',
                         }}
                     >
-                        Sua jornada
+                        <div
+                            style={{
+                                fontFamily: 'var(--font-display)',
+                                fontSize: '1.15rem',
+                                fontWeight: 700,
+                                color: 'var(--color-ink)',
+                            }}
+                        >
+                            Sua jornada
+                        </div>
+                        <button
+                            onClick={() => setOpen(false)}
+                            aria-label="Minimizar"
+                            style={{
+                                background: 'none',
+                                border: '1px solid var(--color-cream-border)',
+                                width: '28px',
+                                height: '28px',
+                                display: 'flex',
+                                alignItems: 'center',
+                                justifyContent: 'center',
+                                cursor: 'pointer',
+                                flexShrink: 0,
+                            }}
+                        >
+                            <span style={{ width: '12px', height: '1.5px', backgroundColor: 'var(--color-ink-muted)', display: 'block' }} />
+                        </button>
                     </div>
 
                     <div style={{ display: 'grid', gap: '0.9rem', marginBottom: '1.25rem' }}>
