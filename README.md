@@ -1,36 +1,41 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# OC-SITE-01 · Página de Posicionamento · Orlando Carvalho · v1.3.2
 
-## Getting Started
+Página estática (HTML + CSS + JS puro), sem backend, sem dependências externas (fontes auto-hospedadas).
 
-First, run the development server:
-
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+## Estrutura
+```
+index.html            página única (12 blocos da arquitetura do PPD-27)
+styles.css            estilos organizados por seções (tokens, base, componentes, responsivo)
+main.js               menu mobile, diagramas animados, formulário → WhatsApp, links configuráveis
+config.js             ARQUIVO CENTRAL: WhatsApp, e-mail, URLs de IGED, Builder, redes, podcast, livros
+vercel.json           cabeçalhos de cache e segurança
+site.webmanifest · robots.txt · favicon.ico
+assets/fonts          Fraunces (títulos) e Inter (texto), woff2
+assets/img            retratos recortados (WebP com transparência), capa do livro, imagem Open Graph (1200×630)
+assets/icons          favicons e Apple Touch Icon (escudo dourado)
+docs/                 README, relatório de decisões, pendências e backlog
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Rodar localmente
+```
+cd OC-SITE-01
+python3 -m http.server 8080      # abrir http://localhost:8080
+```
+(Abrir o index.html direto no navegador também funciona.)
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Publicar na Vercel
+1. Acesse vercel.com → Add New → Project → arraste a pasta (ou importe de um repositório Git).
+2. Framework Preset: **Other**. Sem comando de build. Output: raiz.
+3. Deploy. Depois, em Settings → Domains, conecte o domínio definitivo.
+Alternativa por terminal: `npx vercel --prod` dentro da pasta.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Depois de definir o domínio
+No `<head>` do index.html, procure o comentário `DOMINIO`:
+- descomente `canonical` e `og:url` trocando `DOMINIO` pelo domínio real;
+- troque `og:image` e `twitter:image` para o endereço absoluto (`https://seudominio/assets/img/og-orlando-carvalho.jpg`), exigido pelo LinkedIn e WhatsApp para exibir a prévia.
 
-## Learn More
+## Atualizar links sem mexer no HTML
+Edite `config.js`. Enquanto um link estiver vazio, o botão correspondente abre o WhatsApp com uma mensagem específica do assunto; redes sociais vazias ficam ocultas. Nenhum link fictício é exibido.
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Acrescentar um livro
+Copie um bloco `<article class="livro">` dentro de `.estante` no index.html, coloque a capa em `assets/img` e, se houver página da obra, crie a chave em `config.js > links` e use `data-link="suaChave"`.
