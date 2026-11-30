@@ -15,7 +15,7 @@
 - Caso agro em destaque e **anonimizado** (sem autorização documentada de divulgação nominal). A separação jurídica da frente educacional foi registrada sem citar nome nem CNPJ.
 - O 4º território do PPD (“desenvolvimento e estruturação empresarial”) não tem caso documentado no Dossiê; não foi criado caso. Os precedentes do Builder constam no BB-00, documento interno: ficaram fora.
 - Territórios de aplicação apresentados explicitamente como **possibilidades**, não carteira de clientes.
-- Massari e Gestão que Vende: ausentes. Brary On, Brary Hub, Journal e GM OS™: fora da comunicação pública.
+- Materiais e marcas de terceiros: ausentes. Brary On, Brary Hub, Journal e GM OS™: fora da comunicação pública.
 
 ## Metodologia e conceitos
 - E1–E7 do Dossiê, com E6 representada como faixa transversal. Nenhuma sigla, método ou framework novo.

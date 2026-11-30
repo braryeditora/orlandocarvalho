@@ -1,0 +1,4 @@
+# Arquivos que não vão para o site público (Vercel)
+docs
+_modelos
+README.md

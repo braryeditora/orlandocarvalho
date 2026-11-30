@@ -28,3 +28,17 @@
 - [x] Trajetória desde 1997 incorporada.
 - [ ] Links de venda dos livros (config.js: livroSeEstaDificil, livroQualVoz, livroNetworker, livroSunDecks, livroEugenol).
 - [ ] Após publicar: preencher `sameAs` no JSON-LD com LinkedIn e Instagram oficiais e tornar absolutos os endereços (canonical, og:image, image).
+
+## Atualização v1.4.0 — Evidências de Autoridade (PPD-28)
+Já resolvido: domínio definitivo (orlandocarvalho.com.br), endereços absolutos, Instagram no rodapé e `sameAs`.
+
+Materiais que o fundador precisa enviar (nada é publicado sem eles):
+- [ ] **URL do LinkedIn** → `config.js > linkedin` + `sameAs` no `index.html`.
+- [ ] **URL do canal do YouTube** → `config.js > youtube` + `sameAs`.
+- [ ] **Veredo Educacional**: autorização por escrito (nominal ou anônima), textos de contexto/intervenção revisados e imagens/vídeo liberados.
+- [ ] **Depoimentos**: vídeo ou texto real, com autorização escrita de cada pessoa.
+- [ ] **Projetos editoriais, industriais e empresariais**: quais podem ser publicados, com que nível de identificação e com quais imagens.
+- [ ] **Podcast/lives**: link público dos episódios, quando houver.
+- [ ] **Primeiro artigo** (texto do fundador), para ativar o menu Artigos.
+- [ ] **Search Console**: verificação pelo próprio fundador (passo a passo no GUIA), seguida do envio do sitemap.
+- [ ] **Aprovação do preview** v1.4.0 para o merge em produção.

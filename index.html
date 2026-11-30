@@ -8,6 +8,7 @@
 <meta name="author" content="Orlando Carvalho">
 <meta name="theme-color" content="#090D14">
 <meta name="robots" content="index, follow">
+<!-- GOOGLE SEARCH CONSOLE: cole aqui a meta google-site-verification fornecida pelo Google, se optar pela verificação por tag HTML (ver docs/GUIA_EVIDENCIAS_E_SEO.md) -->
 
 <link rel="canonical" href="https://orlandocarvalho.com.br/">
 <meta property="og:url" content="https://orlandocarvalho.com.br/">
@@ -36,16 +37,25 @@
 <link rel="preload" as="image" href="assets/img/orlando-recorte-640.webp" imagesrcset="assets/img/orlando-recorte-640.webp 640w, assets/img/orlando-recorte-960.webp 960w, assets/img/orlando-recorte-1400.webp 1400w" imagesizes="(min-width: 960px) 46vw, 62vw">
 <link rel="stylesheet" href="styles.css">
 
-<script type="application/ld+json">
+<script type="application/ld+json" id="ld-principal">
 {
   "@context": "https://schema.org",
   "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://orlandocarvalho.com.br/#website",
+      "url": "https://orlandocarvalho.com.br/",
+      "name": "Orlando Carvalho — Estruturação de Capital Intelectual (ECI)",
+      "inLanguage": "pt-BR",
+      "publisher": {"@id": "https://orlandocarvalho.com.br/#orlando-carvalho"}
+    },
     {
       "@type": "ProfilePage",
       "@id": "https://orlandocarvalho.com.br/#pagina",
       "url": "https://orlandocarvalho.com.br/",
       "name": "Orlando Carvalho — Estruturação de Capital Intelectual (ECI)",
       "inLanguage": "pt-BR",
+      "isPartOf": {"@id": "https://orlandocarvalho.com.br/#website"},
       "mainEntity": {"@id": "https://orlandocarvalho.com.br/#orlando-carvalho"},
       "about": [{"@id": "https://orlandocarvalho.com.br/#eci"}, {"@id": "https://orlandocarvalho.com.br/#area-educacional"}, {"@id": "https://orlandocarvalho.com.br/#esteira-de-produtos"}]
     },
@@ -64,7 +74,8 @@
       "knowsAbout": [{"@id": "https://orlandocarvalho.com.br/#eci"}, {"@id": "https://orlandocarvalho.com.br/#area-educacional"}, {"@id": "https://orlandocarvalho.com.br/#esteira-de-produtos"}, "Capital intelectual", "Educação corporativa", "Arquitetura de negócios", "Estruturação organizacional", "Produção editorial"],
       "founder": {"@id": "https://orlandocarvalho.com.br/#brary"},
       "worksFor": {"@id": "https://orlandocarvalho.com.br/#brary"},
-      "slogan": "Generalista na visão. Especialista na estruturação."
+      "slogan": "Generalista na visão. Especialista na estruturação.",
+      "sameAs": ["https://www.instagram.com/orlandocarvalho.gm/"]
     },
     {
       "@type": "Organization",
@@ -130,6 +141,7 @@
       <a href="#projetos"><span class="menu-n">06</span>Projetos</a>
       <a href="#sobre"><span class="menu-n">08</span>Sobre</a>
       <a href="#livros"><span class="menu-n">09</span>Livros</a>
+      <a href="artigos/" data-menu-artigos hidden><span class="menu-n">·</span>Artigos</a>
       <a class="menu-cta" href="#contato">Contato</a>
     </nav>
   </div>
@@ -489,6 +501,24 @@
     </div>
     <p class="nota-clara nota-centro">Casos apresentados sem identificação, para preservar a confidencialidade dos clientes. Detalhes podem ser compartilhados na conversa estratégica, mediante autorização.</p>
 
+    <div class="pratica" id="eci-na-pratica" data-pratica hidden aria-labelledby="pratica-titulo">
+      <div class="pratica-abertura">
+        <p class="cota cota-ouro">ECI na prática</p>
+        <h3 id="pratica-titulo" class="pratica-titulo">A competência que <em>se materializa.</em></h3>
+        <p class="texto-grande">Conheça experiências, projetos e estruturas desenvolvidas a partir do capital intelectual de pessoas e organizações.</p>
+      </div>
+      <div data-pratica-destaque></div>
+      <div class="pratica-complementares" data-pratica-complementares></div>
+      <div class="depoimentos" data-depoimentos hidden>
+        <p class="rotulo-lista">Quem viveu o processo</p>
+        <div class="depoimentos-lista" data-depoimentos-lista></div>
+      </div>
+      <div class="videos" data-videos hidden>
+        <p class="rotulo-lista">Em vídeo</p>
+        <div class="videos-lista" data-videos-lista></div>
+      </div>
+    </div>
+
     <div class="territorios">
       <p class="rotulo-lista">Onde a ECI pode ser aplicada</p>
       <ul class="territorios-lista" data-territorios>
@@ -742,6 +772,14 @@
         <a href="#" data-whatsapp><span>WhatsApp</span><strong data-whatsapp-exibicao>+55 21 98346-1734</strong></a>
         <a href="mailto:contato@braryeditora.com" data-email><span>E-mail</span><strong data-email-exibicao>contato@braryeditora.com</strong></a>
       </div>
+      <div class="acompanhe" data-acompanhe hidden>
+        <span class="acompanhe-rotulo">Acompanhe</span>
+      <ul class="redes redes-contato" data-redes-lista>
+        <li data-canal="instagram" hidden><a href="#" aria-label="Instagram de Orlando Carvalho" data-canal-link="instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".9" class="ponto"/></svg><span class="rede-nome">Instagram</span></a></li>
+        <li data-canal="linkedin" hidden><a href="#" aria-label="LinkedIn de Orlando Carvalho" data-canal-link="linkedin"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="3"/><path d="M8 10.5v6M8 7.6v.1M11.5 16.5v-6M11.5 13.2c0-1.6 1-2.7 2.4-2.7s2.1 1 2.1 2.6v3.4"/></svg><span class="rede-nome">LinkedIn</span></a></li>
+        <li data-canal="youtube" hidden><a href="#" aria-label="YouTube de Orlando Carvalho" data-canal-link="youtube"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.8" y="5.5" width="18.4" height="13" rx="4"/><path d="M10.2 9.4v5.2l4.4-2.6z" class="preenche"/></svg><span class="rede-nome">YouTube</span></a></li>
+      </ul>
+      </div>
     </div>
   </div>
 </section>
@@ -756,10 +794,15 @@
     <nav aria-label="Rodapé" class="rodape-links">
       <a href="https://orlandocarvalho.com.br/#eci">ECI</a><a href="#educacional">Área Educacional</a><a href="#projetos">Projetos</a><a href="#livros">Livros</a><a href="#contato">Contato</a>
     </nav>
-    <div class="rodape-redes" data-redes>
-      <a href="https://braryeditora.com.br" target="_blank" rel="noopener">braryeditora.com.br</a>
-      <a href="#" data-rede="linkedin" target="_blank" rel="noopener" hidden>LinkedIn</a>
-      <a href="#" data-rede="instagram" target="_blank" rel="noopener" hidden>Instagram</a>
+    <div class="rodape-redes">
+      <ul class="redes" data-redes-lista>
+        <li data-canal="instagram" hidden><a href="#" aria-label="Instagram de Orlando Carvalho" data-canal-link="instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".9" class="ponto"/></svg><span class="rede-nome">Instagram</span></a></li>
+        <li data-canal="linkedin" hidden><a href="#" aria-label="LinkedIn de Orlando Carvalho" data-canal-link="linkedin"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="3"/><path d="M8 10.5v6M8 7.6v.1M11.5 16.5v-6M11.5 13.2c0-1.6 1-2.7 2.4-2.7s2.1 1 2.1 2.6v3.4"/></svg><span class="rede-nome">LinkedIn</span></a></li>
+        <li data-canal="youtube" hidden><a href="#" aria-label="YouTube de Orlando Carvalho" data-canal-link="youtube"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.8" y="5.5" width="18.4" height="13" rx="4"/><path d="M10.2 9.4v5.2l4.4-2.6z" class="preenche"/></svg><span class="rede-nome">YouTube</span></a></li>
+        <li data-canal="whatsapp" hidden><a href="#" aria-label="WhatsApp de Orlando Carvalho" data-canal-link="whatsapp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.2 19.8l1.1-3.9A8.2 8.2 0 1 1 8.4 19z"/><path d="M9.2 8.6c.3 2.9 2.6 5.5 5.8 6.3l1-1.2-1.7-.9-.8.8c-1.2-.5-2.2-1.5-2.7-2.7l.8-.8-.9-1.7z" class="preenche"/></svg><span class="rede-nome">WhatsApp</span></a></li>
+        <li data-canal="email" hidden><a href="#" aria-label="E-mail de Orlando Carvalho" data-canal-link="email"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="13" rx="2"/><path d="M4 7l8 6 8-6"/></svg><span class="rede-nome">E-mail</span></a></li>
+      </ul>
+      <a class="rodape-site" href="https://braryeditora.com.br" target="_blank" rel="noopener">braryeditora.com.br</a>
     </div>
   </div>
   <div class="moldura">
@@ -771,11 +814,20 @@
   </div>
 </footer>
 
+<dialog class="video-modal" data-video-modal aria-label="Vídeo">
+  <div class="video-modal-caixa">
+    <button class="video-fechar" type="button" data-video-fechar aria-label="Fechar vídeo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <div class="video-palco" data-video-palco></div>
+    <p class="video-legenda" data-video-legenda></p>
+  </div>
+</dialog>
+
 <a class="flutuante" href="#contato" data-flutuante aria-label="Conversar sobre meu projeto">
   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg><span>Conversar</span>
 </a>
 
 <script src="config.js"></script>
+<script src="evidencias.js"></script>
 <script src="main.js" defer></script>
 </body>
 </html>

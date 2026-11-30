@@ -22,8 +22,9 @@ window.OC_CONFIG = {
     builder: "",     // URL pública do Brary Builder (pendente)
 
     // Redes e conteúdos
-    instagram: "",   // ex.: perfil oficial (pendente)
-    linkedin: "",    // ex.: perfil oficial (pendente)
+    instagram: "https://www.instagram.com/orlandocarvalho.gm/",
+    linkedin: "",    // URL oficial do LinkedIn (pendente de confirmação)
+    youtube: "",     // URL oficial do canal no YouTube (pendente de confirmação)
     podcast: "",     // canal/episódios de "O que tem dentro?" (pendente)
 
     // Livros (página de venda ou da obra; vazio = botão de interesse via WhatsApp)
@@ -33,6 +34,9 @@ window.OC_CONFIG = {
     livroSunDecks: "",
     livroEugenol: ""
   },
+
+  // Produção intelectual: mantenha false até existir ao menos um artigo aprovado e publicado em /artigos/
+  artigos: { ativo: false },
 
   // Mensagens enviadas quando o link do assunto ainda não está configurado
   mensagensAssunto: {

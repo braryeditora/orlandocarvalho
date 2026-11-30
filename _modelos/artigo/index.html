@@ -1,0 +1,137 @@
+<!doctype html>
+<!--
+  MODELO DE ARTIGO · OC-SITE-01 v1.4.0
+  Esta pasta (_modelos) NÃO é publicada (ver .vercelignore).
+  Para publicar um artigo aprovado:
+    1. Copie esta pasta para  artigos/<slug-do-artigo>/index.html
+       ex.: artigos/o-que-e-estruturacao-de-capital-intelectual/index.html
+    2. Substitua TODOS os campos entre {{ }} (título, datas, textos, URLs).
+    3. Adicione a URL no sitemap.xml e o artigo em artigos/index.html.
+    4. Em config.js, mude  artigos: { ativo: true }  para exibir o menu "Artigos".
+  Instruções completas: docs/GUIA_EVIDENCIAS_E_SEO.md
+-->
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{{TÍTULO}} — Orlando Carvalho</title>
+<meta name="description" content="{{RESUMO EM ATÉ 155 CARACTERES}}">
+<meta name="author" content="Orlando Carvalho">
+<meta name="theme-color" content="#090D14">
+<link rel="canonical" href="https://orlandocarvalho.com.br/artigos/{{SLUG}}/">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="Orlando Carvalho">
+<meta property="og:title" content="{{TÍTULO}}">
+<meta property="og:description" content="{{RESUMO}}">
+<meta property="og:url" content="https://orlandocarvalho.com.br/artigos/{{SLUG}}/">
+<meta property="og:image" content="https://orlandocarvalho.com.br/{{CAMINHO DA IMAGEM 1200x630}}">
+<meta property="article:published_time" content="{{AAAA-MM-DD}}">
+<meta property="article:modified_time" content="{{AAAA-MM-DD}}">
+<meta property="article:author" content="https://orlandocarvalho.com.br/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="../../assets/icons/apple-touch-icon.png">
+<link rel="preload" href="../../assets/fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../styles.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "{{TÍTULO}}",
+      "alternativeHeadline": "{{SUBTÍTULO}}",
+      "description": "{{RESUMO}}",
+      "image": "https://orlandocarvalho.com.br/{{CAMINHO DA IMAGEM}}",
+      "datePublished": "{{AAAA-MM-DD}}",
+      "dateModified": "{{AAAA-MM-DD}}",
+      "inLanguage": "pt-BR",
+      "mainEntityOfPage": "https://orlandocarvalho.com.br/artigos/{{SLUG}}/",
+      "author": {"@id": "https://orlandocarvalho.com.br/#orlando-carvalho", "@type": "Person", "name": "Orlando Carvalho", "url": "https://orlandocarvalho.com.br/"},
+      "publisher": {"@id": "https://orlandocarvalho.com.br/#brary", "@type": "Organization", "name": "Brary"},
+      "about": {"@id": "https://orlandocarvalho.com.br/#eci"}
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": "Início", "item": "https://orlandocarvalho.com.br/"},
+        {"@type": "ListItem", "position": 2, "name": "Artigos", "item": "https://orlandocarvalho.com.br/artigos/"},
+        {"@type": "ListItem", "position": 3, "name": "{{TÍTULO}}", "item": "https://orlandocarvalho.com.br/artigos/{{SLUG}}/"}
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body class="artigo-pagina">
+<a class="pular" href="#conteudo">Ir para o conteúdo</a>
+<header class="topo rolado">
+  <div class="moldura topo-linha">
+    <a class="assinatura" href="../../" aria-label="Orlando Carvalho, página inicial">
+      <span class="assinatura-marca" aria-hidden="true"><svg viewBox="0 0 28 28"><path d="M14 2 25 8v12l-11 6L3 20V8z"/><path d="M3 8l11 6 11-6M14 14v12"/></svg></span>
+      <span class="assinatura-texto"><span class="assinatura-nome">Orlando Carvalho</span><span class="assinatura-sub">Estruturação de Capital Intelectual</span></span>
+    </a>
+    <nav class="menu artigo-menu" aria-label="Principal">
+      <a class="artigo-menu-eci" href="../../#eci">ECI</a><a href="../">Artigos</a><a class="menu-cta" href="../../#contato">Contato</a>
+    </nav>
+  </div>
+</header>
+
+<main id="conteudo">
+  <article>
+    <header class="artigo-topo">
+      <div class="moldura">
+        <nav class="trilha" aria-label="Você está em"><a href="../../">Início</a><span>/</span><a href="../">Artigos</a><span>/</span><span>{{TÍTULO CURTO}}</span></nav>
+        <p class="cota cota-ouro">Estruturação de Capital Intelectual · ECI</p>
+        <h1 class="artigo-titulo">{{TÍTULO}}</h1>
+        <p class="artigo-subtitulo">{{SUBTÍTULO}}</p>
+        <p class="artigo-meta"><span>Por <strong>Orlando Carvalho</strong></span><span>Publicado em <time datetime="{{AAAA-MM-DD}}">{{DD de mês de AAAA}}</time></span><span>Atualizado em <time datetime="{{AAAA-MM-DD}}">{{DD de mês de AAAA}}</time></span></p>
+      </div>
+    </header>
+
+    <div class="artigo-corpo">
+      <p>{{PARÁGRAFO DE ABERTURA}}</p>
+      <h2>{{INTERTÍTULO}}</h2>
+      <p>{{TEXTO}}</p>
+      <blockquote>{{CITAÇÃO, SE HOUVER}}</blockquote>
+      <figure>
+        <img src="../../assets/img/{{IMAGEM}}" alt="{{DESCRIÇÃO DA IMAGEM}}" loading="lazy" decoding="async" width="1200" height="800">
+        <figcaption>{{LEGENDA}}</figcaption>
+      </figure>
+
+      <section class="artigo-referencias" aria-labelledby="ref-titulo">
+        <h2 id="ref-titulo">Referências</h2>
+        <ol>
+          <li>{{AUTOR. Título. Editora, ano.}}</li>
+        </ol>
+      </section>
+
+      <section aria-labelledby="rel-titulo">
+        <h2 id="rel-titulo">Leia também</h2>
+        <ul>
+          <li><a href="../../#eci">O que é Estruturação de Capital Intelectual</a></li>
+          <li><a href="../../#educacional">Toda empresa deveria ter uma Área Educacional</a></li>
+        </ul>
+      </section>
+
+      <div class="artigo-compartilhar">
+        <span class="acompanhe-rotulo">Compartilhar</span>
+        <ul class="redes">
+          <li><a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Forlandocarvalho.com.br%2Fartigos%2F{{SLUG}}%2F" target="_blank" rel="noopener" aria-label="Compartilhar no LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="3"/><path d="M8 10.5v6M8 7.6v.1M11.5 16.5v-6M11.5 13.2c0-1.6 1-2.7 2.4-2.7s2.1 1 2.1 2.6v3.4"/></svg></a></li>
+          <li><a href="https://wa.me/?text={{TÍTULO CODIFICADO}}%20https%3A%2F%2Forlandocarvalho.com.br%2Fartigos%2F{{SLUG}}%2F" target="_blank" rel="noopener" aria-label="Compartilhar no WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.2 19.8l1.1-3.9A8.2 8.2 0 1 1 8.4 19z"/><path d="M9.2 8.6c.3 2.9 2.6 5.5 5.8 6.3l1-1.2-1.7-.9-.8.8c-1.2-.5-2.2-1.5-2.7-2.7l.8-.8-.9-1.7z" class="preenche"/></svg></a></li>
+          <li><a href="mailto:?subject={{TÍTULO CODIFICADO}}&amp;body=https%3A%2F%2Forlandocarvalho.com.br%2Fartigos%2F{{SLUG}}%2F" aria-label="Compartilhar por e-mail"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="13" rx="2"/><path d="M4 7l8 6 8-6"/></svg></a></li>
+        </ul>
+      </div>
+    </div>
+  </article>
+</main>
+
+<footer class="rodape">
+  <div class="moldura rodape-base">
+    <span>Brary · Casa de Estruturação de Capital Intelectual</span>
+    <span>© Orlando Carvalho. Todos os direitos reservados.</span>
+  </div>
+</footer>
+</body>
+</html>

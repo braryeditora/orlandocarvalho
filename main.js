@@ -296,4 +296,156 @@
     if (form.mensagem.value.trim()) partes.push("Contexto: " + form.mensagem.value.trim());
     window.open(linkWhatsApp(partes.join("\n")), "_blank", "noopener");
   });
+
+  /* =====================================================================
+     v1.4.0 · Canais oficiais (rodapé e contato)
+     ===================================================================== */
+  (function canais() {
+    var urls = {
+      instagram: (C.links || {}).instagram,
+      linkedin: (C.links || {}).linkedin,
+      youtube: (C.links || {}).youtube,
+      whatsapp: C.contato.whatsapp ? linkWhatsApp(C.contato.mensagemPadrao) : "",
+      email: C.contato.email ? "mailto:" + C.contato.email : ""
+    };
+    $$("[data-canal]").forEach(function (li) {
+      var c = li.getAttribute("data-canal"), url = urls[c], a = $("a", li);
+      if (!url) return;
+      a.href = url;
+      if (c !== "email") externo(a);
+      li.hidden = false;
+    });
+    var acompanhe = $("[data-acompanhe]");
+    if (acompanhe && $$("[data-canal]:not([hidden])", acompanhe).length) acompanhe.hidden = false;
+    if (C.artigos && C.artigos.ativo) $$("[data-menu-artigos]").forEach(function (a) { a.hidden = false; });
+  })();
+
+  /* =====================================================================
+     v1.4.0 · ECI na prática: projetos, depoimentos e vídeos
+     Renderiza somente itens com autorizado === true e publico === true.
+     ===================================================================== */
+  (function evidencias() {
+    var E = window.OC_EVIDENCIAS || {};
+    var publicos = function (l) {
+      return (Array.isArray(l) ? l : []).filter(function (i) { return i && i.autorizado === true && i.publico === true; })
+        .sort(function (a, b) { return (a.ordem || 99) - (b.ordem || 99); });
+    };
+    var projetos = publicos(E.projetos), depoimentos = publicos(E.depoimentos), videos = publicos(E.videos);
+    var secao = $("[data-pratica]");
+    if (!secao || !(projetos.length || depoimentos.length || videos.length)) return;
+
+    var esc = function (t) { var d = document.createElement("div"); d.textContent = t == null ? "" : String(t); return d.innerHTML; };
+    var registroVideos = [];
+    var ESTAGIOS = { concluido: "Projeto concluído", entregue: "Entrega realizada", andamento: "Em andamento", implantacao: "Em implantação", piloto: "Piloto", anterior: "Experiência profissional anterior" };
+    var estagio = function (e) { return e ? '<span class="estagio">' + esc(ESTAGIOS[e] || e) + "</span>" : ""; };
+
+    function thumbVideo(v) {
+      if (v.thumb) return v.thumb;
+      if (v.fonte === "youtube" && v.youtubeId) return "https://i.ytimg.com/vi/" + encodeURIComponent(v.youtubeId) + "/hqdefault.jpg";
+      return "";
+    }
+    function botaoVideo(v, classe) {
+      var i = registroVideos.push(v) - 1, th = thumbVideo(v);
+      return '<button type="button" class="video-thumb ' + (classe || "") + (v.formato === "vertical" ? " vertical" : "") + '" data-video-idx="' + i + '" aria-label="Assistir: ' + esc(v.titulo || "vídeo") + '">' +
+        (th ? '<img src="' + esc(th) + '" alt="" loading="lazy" decoding="async">' : "") +
+        '<span class="video-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 7v10l8-5z"/></svg></span>' +
+        (v.duracao ? '<span class="video-duracao">' + esc(v.duracao) + "</span>" : "") + "</button>";
+    }
+    function midia(ev, classe) {
+      if (!ev) return "";
+      if (ev.tipo === "video") return botaoVideo(ev, classe);
+      if (ev.tipo === "imagem" && ev.src) return '<figure class="evidencia-img ' + (classe || "") + '"><img src="' + esc(ev.src) + '" alt="' + esc(ev.alt || "") + '" loading="lazy" decoding="async">' + (ev.legenda ? "<figcaption>" + esc(ev.legenda) + "</figcaption>" : "") + "</figure>";
+      return "";
+    }
+
+    // Projeto em destaque + complementares
+    if (projetos.length) {
+      var dest = projetos.filter(function (p) { return p.destaque; })[0] || projetos[0];
+      var ev = Array.isArray(dest.evidencias) ? dest.evidencias.filter(function (e) { return e && e.autorizado !== false; }) : [];
+      var mat = Array.isArray(dest.materializacao) && dest.materializacao.length ? "<div><dt>O que passou a existir</dt><dd><ul class='materializacao'>" + dest.materializacao.map(function (m) { return "<li>" + esc(m) + "</li>"; }).join("") + "</ul></dd></div>" : "";
+      $("[data-pratica-destaque]", secao).innerHTML =
+        '<article class="pratica-destaque">' +
+          (ev.length ? '<div class="pd-midia">' + midia(ev[0], "principal") + "</div>" : "") +
+          '<div class="pd-texto">' +
+            '<p class="caso-setor">' + esc([dest.segmento, dest.natureza].filter(Boolean).join(" · ")) + "</p>" +
+            '<h4 class="pd-titulo">' + esc(dest.titulo) + "</h4>" +
+            '<dl class="pd-ficha">' +
+              (dest.contexto ? "<div><dt>Contexto</dt><dd>" + esc(dest.contexto) + "</dd></div>" : "") +
+              (dest.intervencao ? "<div><dt>Intervenção</dt><dd>" + esc(dest.intervencao) + "</dd></div>" : "") +
+              mat +
+              "<div><dt>Estágio</dt><dd>" + estagio(dest.estagio) + (dest.periodo ? ' <span class="pd-periodo">' + esc(dest.periodo) + "</span>" : "") + "</dd></div>" +
+            "</dl>" +
+          "</div>" +
+          (ev.length > 1 ? '<div class="pd-galeria">' + ev.slice(1, 5).map(function (e) { return midia(e, "mini"); }).join("") + "</div>" : "") +
+        "</article>";
+      var resto = projetos.filter(function (p) { return p !== dest; });
+      $("[data-pratica-complementares]", secao).innerHTML = resto.map(function (p, k) {
+        return '<article class="pc-item"><span class="pc-n">' + String(k + 1).padStart(2, "0") + '</span><div><p class="pc-setor">' + esc(p.segmento || "") + "</p><h4>" + esc(p.titulo) + "</h4>" + (p.contexto ? "<p>" + esc(p.contexto) + "</p>" : "") + "</div><div class='pc-estagio'>" + estagio(p.estagio) + "</div></article>";
+      }).join("");
+    }
+
+    // Depoimentos (trecho fiel; sem notas, estrelas ou índices)
+    if (depoimentos.length) {
+      $("[data-depoimentos-lista]", secao).innerHTML = depoimentos.map(function (d) {
+        return '<figure class="depoimento">' +
+          (d.video ? '<div class="depoimento-video">' + botaoVideo(d.video) + "</div>" : (d.foto ? '<img class="depoimento-foto" src="' + esc(d.foto) + '" alt="" loading="lazy" decoding="async">' : "")) +
+          (d.trecho ? "<blockquote><p>" + esc(d.trecho) + "</p></blockquote>" : "") +
+          "<figcaption><strong>" + esc(d.nome) + "</strong><span>" + esc([d.cargo, d.organizacao].filter(Boolean).join(" · ")) + "</span>" +
+          (d.projeto || d.segmento ? '<span class="depoimento-ctx">' + esc([d.segmento, d.projeto].filter(Boolean).join(" · ")) + "</span>" : "") +
+          "</figcaption></figure>";
+      }).join("");
+      $("[data-depoimentos]", secao).hidden = false;
+    }
+
+    // Vídeos
+    if (videos.length) {
+      $("[data-videos-lista]", secao).innerHTML = videos.map(function (v) {
+        return '<article class="video-item">' + botaoVideo(v) + '<h4>' + esc(v.titulo) + "</h4>" + (v.descricao ? "<p>" + esc(v.descricao) + "</p>" : "") + "</article>";
+      }).join("");
+      $("[data-videos]", secao).hidden = false;
+    }
+    secao.hidden = false;
+
+    // Dados estruturados VideoObject (somente com os campos exigidos presentes)
+    var base = location.origin && location.origin.indexOf("http") === 0 ? location.origin : "https://orlandocarvalho.com.br";
+    var abs = function (u) { try { return new URL(u, base + "/").href; } catch (e) { return u; } };
+    var vids = registroVideos.filter(function (v) { return v.titulo && v.descricao && thumbVideo(v) && v.dataPublicacao && (v.youtubeId || v.arquivo); });
+    if (vids.length) {
+      var s = document.createElement("script"); s.type = "application/ld+json";
+      s.textContent = JSON.stringify({ "@context": "https://schema.org", "@graph": vids.map(function (v) {
+        var o = { "@type": "VideoObject", name: v.titulo, description: v.descricao, thumbnailUrl: abs(thumbVideo(v)), uploadDate: v.dataPublicacao, inLanguage: "pt-BR" };
+        if (v.youtubeId) o.embedUrl = "https://www.youtube-nocookie.com/embed/" + v.youtubeId; else o.contentUrl = abs(v.arquivo);
+        if (v.duracaoISO) o.duration = v.duracaoISO;
+        return o;
+      }) });
+      document.head.appendChild(s);
+    }
+
+    // Modal de vídeo: player externo só é carregado após o clique
+    var modal = $("[data-video-modal]"), palco = $("[data-video-palco]"), legenda = $("[data-video-legenda]"), origem = null;
+    function abrir(v, botao) {
+      origem = botao;
+      palco.className = "video-palco" + (v.formato === "vertical" ? " vertical" : "");
+      if (v.fonte === "youtube" && v.youtubeId) {
+        palco.innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/' + encodeURIComponent(v.youtubeId) + '?autoplay=1&rel=0&modestbranding=1" title="' + esc(v.titulo || "Vídeo") + '" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>';
+      } else if (v.arquivo) {
+        palco.innerHTML = '<video controls autoplay playsinline preload="metadata"' + (thumbVideo(v) ? ' poster="' + esc(thumbVideo(v)) + '"' : "") + '><source src="' + esc(v.arquivo) + '" type="video/mp4">' +
+          (v.legendas ? '<track kind="captions" src="' + esc(v.legendas) + '" srclang="pt" label="Português" default>' : "") + "</video>";
+      } else return;
+      legenda.innerHTML = esc(v.titulo || "") + (v.transcricao ? ' · <a href="' + esc(v.transcricao) + '" target="_blank" rel="noopener">Transcrição</a>' : "");
+      modal.setAttribute("aria-label", v.titulo || "Vídeo");
+      if (typeof modal.showModal === "function") modal.showModal(); else modal.setAttribute("open", "");
+      document.body.classList.add("menu-aberto");
+      $("[data-video-fechar]").focus();
+    }
+    function limpar() { palco.innerHTML = ""; document.body.classList.remove("menu-aberto"); if (origem) origem.focus(); }
+    modal.addEventListener("close", limpar);
+    $("[data-video-fechar]").addEventListener("click", function () { modal.close(); });
+    modal.addEventListener("click", function (e) { if (e.target === modal) modal.close(); });
+    secao.addEventListener("click", function (e) {
+      var b = e.target.closest("[data-video-idx]"); if (!b) return;
+      abrir(registroVideos[+b.getAttribute("data-video-idx")], b);
+    });
+  })();
+
 })();
