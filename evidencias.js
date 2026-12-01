@@ -32,23 +32,23 @@ window.OC_EVIDENCIAS = {
       cargo: "CEO da Veredo Agro",
       descricao: "Depoimento em vídeo sobre o trabalho desenvolvido com Orlando Carvalho.",
       ambito: "trajetoria",
-      video: { fonte: "youtube", youtubeId: "qzhsKdY3ik8", formato: "horizontal", titulo: "Depoimento de Adriano Melo" },
+      video: { fonte: "youtube", youtubeId: "qzhsKdY3ik8", thumb: "assets/img/depoimentos/adriano-melo.webp", formato: "horizontal", titulo: "Depoimento de Adriano Melo" },
       ordem: 1, autorizado: true, publico: true
     },
     {
       id: "jackeline-rust",
       nome: "Jackeline Rust",
-      cargo: "Empresária",
+      cargo: "CEO da Haja Editora",
       ambito: "trajetoria",
-      video: { fonte: "youtube", youtubeId: "Upn2A7u3pRI", formato: "horizontal", titulo: "Depoimento de Jackeline Rust" },
+      video: { fonte: "youtube", youtubeId: "Upn2A7u3pRI", thumb: "assets/img/depoimentos/jackeline-rust.webp", formato: "horizontal", titulo: "Depoimento de Jackeline Rust" },
       ordem: 2, autorizado: true, publico: true
     },
     {
       id: "kelly-sartor",
       nome: "Kelly Sartor",
-      cargo: "Empresária",
+      cargo: "Multiempresária nos EUA",
       ambito: "trajetoria",
-      video: { fonte: "youtube", youtubeId: "FOyZ4_UnxgY", formato: "horizontal", titulo: "Depoimento de Kelly Sartor" },
+      video: { fonte: "youtube", youtubeId: "FOyZ4_UnxgY", thumb: "assets/img/depoimentos/kelly-sartor.webp", formato: "horizontal", titulo: "Depoimento de Kelly Sartor" },
       ordem: 3, autorizado: true, publico: true
     }
   ],

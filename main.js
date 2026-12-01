@@ -341,13 +341,19 @@
 
     function thumbVideo(v) {
       if (v.thumb) return v.thumb;
-      if (v.fonte === "youtube" && v.youtubeId) return "https://i.ytimg.com/vi/" + encodeURIComponent(v.youtubeId) + "/hqdefault.jpg";
+      if (v.fonte === "youtube" && v.youtubeId) return "https://i.ytimg.com/vi/" + encodeURIComponent(v.youtubeId) + "/maxresdefault.jpg";
       return "";
+    }
+    // Miniatura local em .webp: oferece também a versão -640 para telas menores
+    function srcsetThumb(th) {
+      if (!/\.webp$/.test(th) || /-640\.webp$/.test(th)) return "";
+      var p = th.replace(/\.webp$/, "-640.webp");
+      return ' srcset="' + esc(p) + ' 640w, ' + esc(th) + ' 1280w" sizes="(min-width: 960px) 60vw, 100vw"';
     }
     function botaoVideo(v, classe) {
       var i = registroVideos.push(v) - 1, th = thumbVideo(v);
       return '<button type="button" class="video-thumb ' + (classe || "") + (v.formato === "vertical" ? " vertical" : "") + '" data-video-idx="' + i + '" aria-label="Assistir: ' + esc(v.titulo || "vídeo") + '">' +
-        (th ? '<img src="' + esc(th) + '" alt="" loading="lazy" decoding="async">' : "") +
+        (th ? '<img src="' + esc(th) + '"' + srcsetThumb(th) + ' alt="" loading="lazy" decoding="async"' + (th.indexOf("i.ytimg.com") > -1 ? ' onerror="this.onerror=null;this.src=this.src.replace(\'maxresdefault\',\'hqdefault\')"' : "") + '>' : "") +
         '<span class="video-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 7v10l8-5z"/></svg></span>' +
         (v.duracao ? '<span class="video-duracao">' + esc(v.duracao) + "</span>" : "") + "</button>";
     }

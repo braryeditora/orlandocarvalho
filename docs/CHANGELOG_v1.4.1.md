@@ -37,3 +37,10 @@ A rodada fez apenas a ativação incremental. Não houve nova rodada de design, 
 - No celular, todos aparecem em coluna.
 - A descrição factual aparece só no destaque, para evitar repetição.
 - Capas: puxadas automaticamente do YouTube. As três foram atualizadas pelo fundador.
+
+## Capas próprias dos depoimentos
+- As capas enviadas pelo fundador (1280×720) foram convertidas para WebP, em 1280 px e 640 px para celular, e ficam em `assets/img/depoimentos/`.
+  - Isso deixa as capas nítidas e independentes do YouTube.
+- Para vídeos futuros sem capa própria, o site tenta a versão em alta do YouTube (`maxresdefault`) e, se não houver, usa a padrão.
+- O botão de play fica no canto inferior esquerdo, na área verde da capa, para não cobrir o rosto. No celular ele é menor.
+- Cargos: Jackeline Rust → "CEO da Haja Editora"; Kelly Sartor → "Multiempresária nos EUA", conforme as capas aprovadas.

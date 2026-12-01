@@ -872,3 +872,12 @@ body.menu-aberto{overflow:hidden}
   .depoimento.destaque{grid-template-rows:1fr auto}
   .depoimento.destaque .depoimento-desc{align-self:end;margin-bottom:24px}
 }
+/* v1.4.1 — play dos depoimentos no canto inferior esquerdo (não cobre o rosto) */
+.depoimento-video .video-play{left:8.5%;top:auto;bottom:11%;transform:none;width:60px;height:60px}
+.depoimento-video .video-thumb:hover .video-play,.depoimento-video .video-thumb:focus-visible .video-play{transform:scale(1.06)}
+.depoimento.destaque .depoimento-video .video-play{width:72px;height:72px}
+.depoimento-video .video-thumb::after{background:linear-gradient(180deg,transparent 60%,rgba(9,13,20,.35))}
+@media (max-width:639px){
+  .depoimento-video .video-play,.depoimento.destaque .depoimento-video .video-play{width:42px;height:42px;left:6%;bottom:7%}
+  .depoimento-video .video-play svg{width:16px;height:16px}
+}
