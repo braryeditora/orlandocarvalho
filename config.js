@@ -23,8 +23,8 @@ window.OC_CONFIG = {
 
     // Redes e conteúdos
     instagram: "https://www.instagram.com/orlandocarvalho.gm/",
-    linkedin: "",    // URL oficial do LinkedIn (pendente de confirmação)
-    youtube: "",     // URL oficial do canal no YouTube (pendente de confirmação)
+    linkedin: "https://www.linkedin.com/in/limaorlando/",
+    youtube: "https://www.youtube.com/@orlandocarvalho.mentor",
     podcast: "",     // canal/episódios de "O que tem dentro?" (pendente)
 
     // Livros (página de venda ou da obra; vazio = botão de interesse via WhatsApp)

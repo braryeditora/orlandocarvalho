@@ -42,3 +42,11 @@ Materiais que o fundador precisa enviar (nada é publicado sem eles):
 - [ ] **Primeiro artigo** (texto do fundador), para ativar o menu Artigos.
 - [ ] **Search Console**: verificação pelo próprio fundador (passo a passo no GUIA), seguida do envio do sitemap.
 - [ ] **Aprovação do preview** v1.4.0 para o merge em produção.
+
+## Atualização v1.4.1
+- [x] LinkedIn e YouTube confirmados e publicados no preview.
+- [x] Depoimentos de Adriano Melo e Jackeline Rust cadastrados (sem citação, como trajetória).
+- [ ] Conferir no preview os vídeos e a miniatura do Adriano.
+- [ ] Decidir se algum dos dois foi conduzido sob a ECI (`ambito: "eci"`).
+- [ ] Caso Veredo Educacional: autorização, textos e imagens para o estudo de caso.
+- [ ] Aprovação do preview → merge na main.

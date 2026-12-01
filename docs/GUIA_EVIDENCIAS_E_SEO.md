@@ -100,6 +100,17 @@ depoimentos: [
 
 ---
 
+### Depoimento sem transcrição validada
+Não use `trecho`, porque ele aparece como citação entre aspas. Use `descricao`, com uma frase factual:
+```js
+descricao: "Depoimento em vídeo sobre o trabalho desenvolvido com Orlando Carvalho.",
+```
+
+### Trajetória × ECI
+- `ambito: "eci"` → aparece em **"Quem viveu o processo"**.
+- `ambito: "trajetoria"` → aparece em **"Reconhecimento ao longo da trajetória"**, com a nota de que é anterior à formalização da ECI.
+Só use "eci" para trabalhos conduzidos formalmente sob a abordagem.
+
 ## 5. Vídeo avulso
 
 **YouTube (recomendado: leve e com legendas automáticas)**
@@ -115,6 +126,11 @@ depoimentos: [
 { ..., fonte: "mp4", arquivo: "assets/video/nome.mp4", thumb: "assets/video/nome.webp",
   legendas: "assets/video/nome.vtt", formato: "vertical" }
 ```
+
+Categorias opcionais (cada bloco só aparece quando tiver vídeo):
+- `categoria: "bastidores"` → "Por trás da construção"
+- `categoria: "conversas"` → "Conversas e entrevistas"
+- sem categoria → "Em vídeo"
 
 Quando o vídeo tem título, descrição, miniatura e data, o site gera sozinho os dados para o Google (VideoObject).
 

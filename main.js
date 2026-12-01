@@ -384,26 +384,50 @@
       }).join("");
     }
 
-    // Depoimentos (trecho fiel; sem notas, estrelas ou índices)
-    if (depoimentos.length) {
-      $("[data-depoimentos-lista]", secao).innerHTML = depoimentos.map(function (d) {
-        return '<figure class="depoimento">' +
-          (d.video ? '<div class="depoimento-video">' + botaoVideo(d.video) + "</div>" : (d.foto ? '<img class="depoimento-foto" src="' + esc(d.foto) + '" alt="" loading="lazy" decoding="async">' : "")) +
-          (d.trecho ? "<blockquote><p>" + esc(d.trecho) + "</p></blockquote>" : "") +
-          "<figcaption><strong>" + esc(d.nome) + "</strong><span>" + esc([d.cargo, d.organizacao].filter(Boolean).join(" · ")) + "</span>" +
-          (d.projeto || d.segmento ? '<span class="depoimento-ctx">' + esc([d.segmento, d.projeto].filter(Boolean).join(" · ")) + "</span>" : "") +
-          "</figcaption></figure>";
+    // Depoimentos — trecho só quando literal e validado; senão, descrição factual (sem citação).
+    // ambito: "eci" (padrão) | "trajetoria" (registros anteriores à formalização da ECI).
+    function cartaoDepoimento(d) {
+      return '<figure class="depoimento' + (d.trecho ? "" : " sem-trecho") + '">' +
+        (d.video ? '<div class="depoimento-video">' + botaoVideo(d.video) + "</div>" : (d.foto ? '<img class="depoimento-foto" src="' + esc(d.foto) + '" alt="" loading="lazy" decoding="async">' : "")) +
+        (d.trecho ? "<blockquote><p>" + esc(d.trecho) + "</p></blockquote>" : "") +
+        (!d.trecho && d.descricao ? '<p class="depoimento-desc">' + esc(d.descricao) + "</p>" : "") +
+        "<figcaption><strong>" + esc(d.nome) + "</strong><span>" + esc([d.cargo, d.organizacao].filter(Boolean).join(" · ")) + "</span>" +
+        (d.projeto || d.segmento ? '<span class="depoimento-ctx">' + esc([d.segmento, d.projeto].filter(Boolean).join(" · ")) + "</span>" : "") +
+        "</figcaption></figure>";
+    }
+    // Composição: com 3 ou mais, o primeiro (ordem 1) vira destaque em largura total;
+    // os demais seguem 2 por linha e, se sobrar um, ele fica centralizado.
+    function compor(lista) {
+      var n = lista.length;
+      return lista.map(function (d, i) {
+        var html = cartaoDepoimento(d), extra = "";
+        if (n >= 3 && i === 0) extra = " destaque";
+        else if (i === n - 1 && ((n >= 3 ? n - 1 : n) % 2 === 1) && n > 1) extra = " centro";
+        return extra ? html.replace('class="depoimento', 'class="depoimento' + extra) : html;
       }).join("");
+    }
+    var depEci = depoimentos.filter(function (d) { return d.ambito !== "trajetoria"; });
+    var depTraj = depoimentos.filter(function (d) { return d.ambito === "trajetoria"; });
+    if (depEci.length) {
+      $("[data-depoimentos-lista]", secao).innerHTML = compor(depEci);
       $("[data-depoimentos]", secao).hidden = false;
     }
+    if (depTraj.length) {
+      $("[data-trajetoria-lista]", secao).innerHTML = compor(depTraj);
+      $("[data-depo-trajetoria]", secao).hidden = false;
+    }
 
-    // Vídeos
-    if (videos.length) {
-      $("[data-videos-lista]", secao).innerHTML = videos.map(function (v) {
+    // Vídeos — categoria: "bastidores" | "conversas" | (vazio = geral). Grupo sem itens não aparece.
+    var grupos = [["bastidores", "[data-videos-bastidores]"], ["conversas", "[data-videos-conversas]"], ["", "[data-videos]"]];
+    grupos.forEach(function (g) {
+      var lista = videos.filter(function (v) { return (v.categoria || "") === g[0] || (g[0] === "" && ["bastidores", "conversas"].indexOf(v.categoria) < 0); });
+      if (!lista.length) return;
+      var bloco = $(g[1], secao);
+      $(".videos-lista", bloco).innerHTML = lista.map(function (v) {
         return '<article class="video-item">' + botaoVideo(v) + '<h4>' + esc(v.titulo) + "</h4>" + (v.descricao ? "<p>" + esc(v.descricao) + "</p>" : "") + "</article>";
       }).join("");
-      $("[data-videos]", secao).hidden = false;
-    }
+      bloco.hidden = false;
+    });
     secao.hidden = false;
 
     // Dados estruturados VideoObject (somente com os campos exigidos presentes)
@@ -427,12 +451,12 @@
       origem = botao;
       palco.className = "video-palco" + (v.formato === "vertical" ? " vertical" : "");
       if (v.fonte === "youtube" && v.youtubeId) {
-        palco.innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/' + encodeURIComponent(v.youtubeId) + '?autoplay=1&rel=0&modestbranding=1" title="' + esc(v.titulo || "Vídeo") + '" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>';
+        palco.innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/' + encodeURIComponent(v.youtubeId) + '?autoplay=1&rel=0&modestbranding=1" title="' + esc(v.titulo || "Vídeo") + '" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>';
       } else if (v.arquivo) {
         palco.innerHTML = '<video controls autoplay playsinline preload="metadata"' + (thumbVideo(v) ? ' poster="' + esc(thumbVideo(v)) + '"' : "") + '><source src="' + esc(v.arquivo) + '" type="video/mp4">' +
           (v.legendas ? '<track kind="captions" src="' + esc(v.legendas) + '" srclang="pt" label="Português" default>' : "") + "</video>";
       } else return;
-      legenda.innerHTML = esc(v.titulo || "") + (v.transcricao ? ' · <a href="' + esc(v.transcricao) + '" target="_blank" rel="noopener">Transcrição</a>' : "");
+      legenda.innerHTML = esc(v.titulo || "") + (v.youtubeId ? ' · <a href="https://www.youtube.com/watch?v=' + encodeURIComponent(v.youtubeId) + '" target="_blank" rel="noopener">Assistir no YouTube</a>' : "") + (v.transcricao ? ' · <a href="' + esc(v.transcricao) + '" target="_blank" rel="noopener">Transcrição</a>' : "");
       modal.setAttribute("aria-label", v.titulo || "Vídeo");
       if (typeof modal.showModal === "function") modal.showModal(); else modal.setAttribute("open", "");
       document.body.classList.add("menu-aberto");
