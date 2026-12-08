@@ -48,5 +48,24 @@ window.OC_CONFIG = {
     livroSunDecks: "Olá, Orlando. Tenho interesse no livro “Bring Back the Sun Decks”.",
     livroEugenol: "Olá, Orlando. Tenho interesse no livro “Eugenol e outros segredos do cravo”.",
     podcast: "Olá, Orlando. Gostaria de acompanhar o podcast “O que tem dentro?”."
+  },
+
+  // Materiais para download (PPD-31). Para publicar uma nova versão do PDF:
+  // 1) coloque o arquivo em /materiais/, 2) gere a miniatura em /assets/img/,
+  // 3) atualize id, versao, arquivo, miniatura e paginas abaixo. O formulário não muda.
+  materiais: {
+    eci: {
+      ativo: true,
+      id: "ECI-APRES-01_v1.2",
+      titulo: "Apresentação Institucional ECI",
+      versao: "1.2",
+      paginas: 18,
+      arquivo: "/materiais/ECI-APRES-01_Apresentacao_Institucional_v1.2.pdf",
+      nomeDownload: "Apresentacao-Institucional-ECI-Orlando-Carvalho.pdf",
+      miniatura: "/assets/img/apresentacao-eci-v1-2-1200.webp",
+      miniaturaPequena: "/assets/img/apresentacao-eci-v1-2-640.webp",
+      // Texto que o visitante envia ao abrir o WhatsApp ({nome} é substituído)
+      mensagemWhatsApp: "Olá, Orlando! Sou {nome}. Acabei de baixar a Apresentação Institucional ECI pelo seu site e gostaria de conversar."
+    }
   }
 };

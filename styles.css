@@ -881,3 +881,57 @@ body.menu-aberto{overflow:hidden}
   .depoimento-video .video-play,.depoimento.destaque .depoimento-video .video-play{width:42px;height:42px;left:6%;bottom:7%}
   .depoimento-video .video-play svg{width:16px;height:16px}
 }
+
+/* =====================================================================
+   v1.5.0 · Apresentação Institucional ECI e captura (PPD-31)
+   Mesma linguagem da dobra de contato, com luz verde-floresta seletiva.
+   ===================================================================== */
+.apresentacao-eci::before{background:radial-gradient(46% 58% at 14% 30%,rgba(30,107,73,.30),transparent 72%),radial-gradient(42% 52% at 86% 70%,rgba(201,168,118,.11),transparent 70%)}
+.apresentacao-eci .titulo{font-size:clamp(2rem,3.9vw,3.3rem);max-width:20ch}
+.apres-capa{position:relative;margin:36px 0 0;max-width:560px}
+.apres-capa img{display:block;width:100%;height:auto;aspect-ratio:16/9;border:1px solid var(--ouro-linha);box-shadow:0 30px 70px -28px rgba(0,0,0,.85),0 0 0 8px rgba(246,242,233,.025);transform:perspective(1400px) rotateY(var(--ry,3deg)) rotateX(var(--rx,0deg));transition:transform .8s var(--ease)}
+.apres-capa:hover img{--ry:0deg}
+.apres-capa::before{content:"";position:absolute;left:-14px;top:-14px;width:44px;height:44px;border-left:1px solid var(--ouro);border-top:1px solid var(--ouro);pointer-events:none}
+.apres-capa figcaption{display:flex;align-items:center;gap:14px;margin-top:18px;font-size:.8rem;color:rgba(246,242,233,.62)}
+.apres-capa figcaption strong{display:block;color:var(--marfim);font-weight:600;font-size:.92rem}
+.apres-selo{flex:none;font-size:.62rem;font-weight:700;letter-spacing:.18em;color:var(--ouro);border:1px solid var(--ouro-linha);padding:7px 9px}
+.apres-numeros{display:grid;grid-template-columns:repeat(3,1fr);margin-top:28px;border-top:1px solid var(--linha-escura)}
+.apres-numeros li{padding:18px 12px 0 0;display:flex;flex-direction:column;gap:4px}
+.apres-numeros strong{font-family:var(--serif);font-weight:300;font-size:clamp(1.9rem,3vw,2.5rem);line-height:1;color:var(--ouro)}
+.apres-numeros span{font-size:.74rem;letter-spacing:.06em;color:rgba(246,242,233,.66)}
+.apres-nota{margin-top:18px;font-size:.8rem;line-height:1.6;color:rgba(246,242,233,.52);max-width:60ch}
+.campo-ajuda{font-size:.76rem;color:rgba(246,242,233,.5);margin-top:6px}
+.campo-isca{position:absolute!important;left:-9999px;width:1px;height:1px;overflow:hidden}
+.consentimento{display:grid;grid-template-columns:20px 1fr;gap:12px;align-items:start;margin-top:18px;font-size:.82rem;line-height:1.5;color:rgba(246,242,233,.7);cursor:pointer}
+.consentimento input{appearance:none;-webkit-appearance:none;width:18px;height:18px;margin:2px 0 0;border:1px solid rgba(246,242,233,.4);background:transparent;display:grid;place-content:center;cursor:pointer;transition:border-color .3s,background .3s}
+.consentimento input::after{content:"";width:9px;height:5px;border-left:2px solid var(--obsidiana,#090D14);border-bottom:2px solid var(--obsidiana,#090D14);transform:rotate(-45deg) translate(1px,-1px);opacity:0}
+.consentimento input:checked{background:var(--ouro);border-color:var(--ouro)}
+.consentimento input:checked::after{opacity:1}
+.consentimento input:focus-visible{outline:2px solid var(--ouro);outline-offset:3px}
+.consentimento em{font-style:normal;color:rgba(246,242,233,.5)}
+.formulario-nota a{color:var(--ouro);text-underline-offset:3px}
+.apres-micro{text-align:center;letter-spacing:.14em;text-transform:uppercase;font-size:.7rem;color:var(--ouro);margin-top:14px}
+.formulario button[aria-busy="true"]{opacity:.7;pointer-events:none}
+.apres-pronto .cota{margin-bottom:6px}
+.apres-pronto-texto{font-size:.95rem;line-height:1.65;color:rgba(246,242,233,.74)}
+.apres-pronto:focus{outline:none}
+.apres-conversa{margin-top:28px;padding-top:22px;border-top:1px solid var(--linha-escura);display:grid;gap:10px}
+.apres-conversa p{font-size:.88rem;color:rgba(246,242,233,.66);line-height:1.55}
+.apres-conversa strong{display:block;color:var(--marfim);font-weight:600;font-size:.96rem;margin-bottom:2px}
+.apres-conversa .botao{justify-self:start;margin-top:0}
+.apres-chamada{margin-top:36px;text-align:center}
+.apres-chamada a{display:inline-flex;align-items:center;gap:10px;color:var(--ouro);text-decoration:none;font-size:.92rem;border-bottom:1px solid var(--ouro-linha);padding-bottom:4px;transition:gap .3s var(--ease)}
+.apres-chamada a:hover{gap:16px}
+.apres-chamada .seta{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.5}
+.hero-material{margin-top:18px;font-size:.84rem}
+.hero-material a{color:rgba(246,242,233,.72);text-decoration:none;border-bottom:1px solid var(--ouro-linha);padding-bottom:3px;transition:color .3s}
+.hero-material a:hover{color:var(--ouro)}
+@media (max-width:959px){
+  .hero-material{order:4;margin-top:12px}
+  .apres-capa{margin-top:28px}
+  .apres-nota{display:none}
+}
+@media (min-width:960px){
+  .grade-apresentacao{grid-template-columns:1.08fr .92fr;align-items:center}
+}
+.formulario[hidden],.apresentacao-eci[hidden]{display:none}

@@ -479,3 +479,173 @@
   })();
 
 })();
+
+/* =====================================================================
+   v1.5.0 · Apresentação Institucional ECI: captura, download e WhatsApp (PPD-31)
+   Fluxo: valida → registra no servidor (/api/lead) → só então libera o PDF
+   e abre a conversa no WhatsApp com mensagem pronta (enviar é opcional).
+   Nenhum dado pessoal vai para analytics, URLs ou armazenamento do navegador.
+   ===================================================================== */
+(function () {
+  "use strict";
+  var C = window.OC_CONFIG || {}, M = (C.materiais || {}).eci;
+  var secao = document.getElementById("apresentacao-eci");
+  var form = document.querySelector('[data-form-material="eci"]');
+  if (!secao || !form) return;
+  if (!M || !M.ativo) { secao.hidden = true; return; }
+
+  var pronto = document.querySelector("[data-material-pronto]");
+  var erro = form.querySelector("[data-erro]");
+  var botao = form.querySelector('button[type="submit"]');
+  var linkBaixar = document.querySelector("[data-material-baixar]");
+  var linkWhats = document.querySelector("[data-material-whatsapp]");
+  var inicio = 0, ocupado = false;
+
+  // Indicadores sem dados pessoais (dataLayer e Vercel Analytics, se existirem)
+  function registra(evento, dados) {
+    try {
+      window.dataLayer = window.dataLayer || [];
+      window.dataLayer.push(Object.assign({ event: evento, material: M.id }, dados || {}));
+      if (typeof window.va === "function") window.va("event", { name: evento, data: Object.assign({ material: M.id }, dados || {}) });
+    } catch (e) {}
+  }
+
+  // Miniatura e páginas vêm da configuração central
+  var mini = document.querySelector("[data-material-miniatura]");
+  if (mini && M.miniatura && mini.getAttribute("src").indexOf(M.miniatura.replace(/^\//, "")) < 0) {
+    mini.src = M.miniatura; mini.removeAttribute("srcset");
+  }
+  var pg = document.querySelector("[data-material-paginas]");
+  if (pg && M.paginas) pg.textContent = M.paginas;
+
+  // Parâmetros de campanha: somente as 5 chaves UTM
+  var utm = {};
+  try {
+    var q = new URLSearchParams(location.search);
+    ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term"].forEach(function (k) {
+      var v = q.get(k); if (v) utm[k] = v.slice(0, 80);
+    });
+  } catch (e) {}
+
+  if ("IntersectionObserver" in window) {
+    var io = new IntersectionObserver(function (es) {
+      if (es[0].isIntersecting) { registra("eci_presentation_view"); io.disconnect(); }
+    }, { threshold: .35 });
+    io.observe(secao);
+  }
+  form.addEventListener("focusin", function () {
+    if (!inicio) { inicio = Date.now(); registra("eci_form_start"); }
+  });
+
+  // Máscara: Brasil "(21) 98346-1734"; com "+" no início, formato internacional livre
+  var whats = form.whatsapp;
+  whats.addEventListener("input", function () {
+    var v = whats.value;
+    if (/^\s*(\+|00)/.test(v)) { whats.value = "+" + v.replace(/\D/g, "").replace(/^00/, "").slice(0, 15); return; }
+    var d = v.replace(/\D/g, "").replace(/^0+/, "").slice(0, 11), f = d;
+    if (d.length > 2) f = "(" + d.slice(0, 2) + ") " + d.slice(2);
+    if (d.length > 6) f = "(" + d.slice(0, 2) + ") " + d.slice(2, d.length - 4) + "-" + d.slice(d.length - 4);
+    whats.value = f;
+  });
+
+  // Mesmas regras do servidor (a validação definitiva acontece lá)
+  function nomeOk(n) {
+    try { return n.length >= 2 && n.length <= 80 && new RegExp("^[\\p{L}][\\p{L}\\p{M} .'’-]*$", "u").test(n); }
+    catch (e) { return n.length >= 2 && n.length <= 80; }
+  }
+  function whatsOk(bruto) {
+    var s = String(bruto || "").trim(), d = s.replace(/\D/g, "");
+    if (s.charAt(0) === "+") return d.indexOf("55") === 0 ? (d.length === 12 || d.length === 13) : (d.length >= 8 && d.length <= 15);
+    d = d.replace(/^0+/, "");
+    if ((d.length === 12 || d.length === 13) && d.indexOf("55") === 0) d = d.slice(2);
+    return (d.length === 10 || (d.length === 11 && d.charAt(2) === "9")) && /^[1-9][1-9]/.test(d);
+  }
+  function mostraErro(msg, campo) {
+    erro.textContent = msg; erro.hidden = false;
+    if (campo) { campo.setAttribute("aria-invalid", "true"); campo.focus(); }
+  }
+  [form.nome, whats].forEach(function (c) { c.addEventListener("input", function () { c.removeAttribute("aria-invalid"); erro.hidden = true; }); });
+
+  var MENSAGENS = {
+    nome: "Informe seu nome para continuar.",
+    whatsapp: "Confira o WhatsApp: informe DDD e número (ou + e o código do país).",
+    limite: "Recebemos muitas tentativas em pouco tempo. Aguarde alguns minutos e tente de novo.",
+    rede: "Não foi possível conectar. Verifique sua internet e tente novamente.",
+    padrao: "Não conseguimos registrar seu cadastro agora. Tente novamente em instantes ou fale pelo WhatsApp."
+  };
+
+  function linkConversa(nome) {
+    var n = String(C.contato && C.contato.whatsapp || "").replace(/\D/g, "");
+    var texto = (M.mensagemWhatsApp || "").replace("{nome}", nome);
+    return "https://wa.me/" + n + (texto ? "?text=" + encodeURIComponent(texto) : "");
+  }
+
+  function libera(arquivo, nome, janela) {
+    var url = arquivo || M.arquivo, wa = linkConversa(nome);
+    linkBaixar.href = url; linkBaixar.setAttribute("download", M.nomeDownload || "");
+    linkWhats.href = wa;
+    form.hidden = true; pronto.hidden = false; pronto.focus({ preventScroll: true });
+    registra("eci_lead_created");
+    // Download automático; o botão "Baixar PDF agora" fica como alternativa
+    try { linkBaixar.click(); registra("eci_download_requested", { modo: "automatico" }); } catch (e) {}
+    // Em seguida, a conversa no WhatsApp (na janela aberta no clique)
+    setTimeout(function () {
+      if (janela && !janela.closed) {
+        try { janela.location.href = wa; registra("eci_whatsapp_click", { modo: "automatico" }); } catch (e) {}
+      }
+    }, 900);
+  }
+
+  linkBaixar.addEventListener("click", function (e) { if (e.isTrusted) registra("eci_download_requested", { modo: "botao" }); });
+  linkWhats.addEventListener("click", function () { registra("eci_whatsapp_click", { modo: "botao" }); });
+
+  function janelaAguardando() {
+    var j = null;
+    try {
+      j = window.open("", "_blank");
+      if (j) {
+        j.document.write('<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Abrindo o WhatsApp…</title>' +
+          '<body style="margin:0;display:grid;place-items:center;min-height:100vh;background:#090D14;color:#C9A876;font:16px system-ui,sans-serif">Abrindo o WhatsApp…</body>');
+        j.document.close();
+      }
+    } catch (e) { j = null; }
+    return j;
+  }
+
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    if (ocupado) return;
+    var nome = form.nome.value.replace(/\s+/g, " ").trim();
+    if (!nomeOk(nome)) { registra("eci_form_error", { campo: "nome" }); return mostraErro(MENSAGENS.nome, form.nome); }
+    if (!whatsOk(whats.value)) { registra("eci_form_error", { campo: "whatsapp" }); return mostraErro(MENSAGENS.whatsapp, whats); }
+    erro.hidden = true;
+
+    ocupado = true; botao.setAttribute("aria-busy", "true");
+    var rotulo = botao.querySelector("span"), original = rotulo.textContent;
+    rotulo.textContent = "Registrando…";
+    var janela = janelaAguardando();   // aberta ainda no clique, para o navegador não bloquear
+
+    fetch("/api/lead", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        nome: nome, whatsapp: whats.value, consentimento: !!form.consentimento.checked,
+        material: M.id, origem: location.pathname + "#apresentacao-eci", utm: utm,
+        site: form.site.value, t: inicio ? Date.now() - inicio : 0
+      })
+    }).then(function (r) {
+      return r.json().catch(function () { return { ok: false }; }).then(function (j) { j.status = r.status; return j; });
+    }).then(function (j) {
+      if (j && j.ok) return libera(j.arquivo, nome, janela);
+      if (janela) janela.close();
+      registra("eci_form_error", { campo: j && j.erro ? j.erro : "servidor" });
+      mostraErro(MENSAGENS[j && j.erro] || MENSAGENS.padrao, j && (j.erro === "nome" ? form.nome : j.erro === "whatsapp" ? whats : null));
+    }).catch(function () {
+      if (janela) janela.close();
+      registra("eci_form_error", { campo: "rede" });
+      mostraErro(MENSAGENS.rede);
+    }).then(function () {
+      ocupado = false; botao.removeAttribute("aria-busy"); rotulo.textContent = original;
+    });
+  });
+})();
